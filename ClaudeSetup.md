@@ -98,3 +98,18 @@ After setup, your Claude status line will look like:
 
 That's it---restart Claude (or reload config) and your custom status
 line should appear.
+
+## Disable commit/PR attribution
+
+By default, Claude Code adds a Co-Authored-By trailer to commits and an attribution footer to PRs. You can disable both by adding this to `~/.claude/settings.json`:
+
+``` json
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
+}
+```
+
+Setting both to empty strings removes the attribution entirely. This replaces the older includeCoAuthoredBy setting, which is now deprecated.
